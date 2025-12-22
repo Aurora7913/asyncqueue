@@ -40,10 +40,10 @@ class AsyncBundle[T <: Data](private val gen: T, val params: AsyncQueueParams = 
   val mem   = Output(Vec(params.wires, gen))
   val ridx  = Input (UInt((params.bits+1).W))
   val widx  = Output(UInt((params.bits+1).W))
-  val index = params.narrow.option(Input(UInt(params.bits.W)))
+  val index = Option.when(params.narrow)(Input(UInt(params.bits.W)))
 
   // Signals used to self-stabilize a safe AsyncQueue
-  val safe = params.safe.option(new AsyncBundleSafety)
+  val safe = Option.when(params.safe)(new AsyncBundleSafety)
 }
 
 object GrayCounter {
@@ -94,7 +94,7 @@ class AsyncQueueSource[T <: Data](gen: T, params: AsyncQueueParams = AsyncQueueP
   io.async.widx := widx_reg
 
   io.async.index match {
-    case Some(index) => io.async.mem(0) := mem(index)
+    case Some(idx) => io.async.mem(0) := mem(idx)
     case None => io.async.mem := mem
   }
 
@@ -194,7 +194,7 @@ class AsyncQueueSink[T <: Data](gen: T, params: AsyncQueueParams = AsyncQueuePar
 
     // TODO: write some sort of sanity check assertion for users
     // that denote don't reset when there is activity
-    // 
+    //
     // val reset_and_extend = !source_ready || !sio.source_reset_n || reset.asBool
     // val reset_and_extend_prev = RegNext(reset_and_extend, true.B)
     // val reset_rise = !reset_and_extend_prev && reset_and_extend
