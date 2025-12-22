@@ -2,8 +2,8 @@
 # Helper script to update this from master rocket-chip.
 set -ex
 
-rm -rf rocket-chip
-git clone git@github.com:chipsalliance/rocket-chip.git --depth 1
+#rm -rf rocket-chip
+#git clone https://github.com/freechipsproject/rocket-chip.git --depth 1
 
 cd rocket-chip
 git rev-parse HEAD > rocket-chip-revision.txt
@@ -21,4 +21,3 @@ cp rocket-chip/src/main/resources/vsrc/AsyncResetReg.v src/main/resources/vsrc/
 pushd src/main/scala
 sed -i "s/package freechips.rocketchip.util/package freechips.asyncqueue/g" *
 popd
-rm -rf rocket-chip
