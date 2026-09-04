@@ -10,8 +10,8 @@ import chisel3.util.{RegEnable, Cat}
   *  backend flows to replace or constrain
   *  them properly when used for CDC synchronization,
   *  rather than buffering.
-  *
-  *
+  *  
+  *  
   *  These are built up of *ResetSynchronizerPrimitiveShiftReg,
   *  intended to be replaced by the integrator's metastable flops chains or replaced
   *  at this level if they have a multi-bit wide synchronizer primitive.
@@ -20,9 +20,9 @@ import chisel3.util.{RegEnable, Cat}
   *  AsyncResetSynchronizerShiftReg      -- Asynchronously reset register array, constructed from W instantiations of D deep
   *                                       1-bit-wide shift registers.
   *  SyncResetSynchronizerShiftReg       -- Synchronously reset register array, constructed similarly to AsyncResetSynchronizerShiftReg
-  *
+  *    
   *  [Inferred]ResetSynchronizerShiftReg -- TBD reset type by chisel3 reset inference.
-  *
+  *  
   *  ClockCrossingReg                    -- Not made up of SynchronizerPrimitiveShiftReg. This is for single-deep flops which cross
   *                                         Clock Domains.
 */
